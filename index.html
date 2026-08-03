@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bailey Butterworth — Drawing Set</title>
+<!--
+  ============================================================================
+  HOW TO EDIT THIS FILE (plain-language guide)
+  ============================================================================
+  Everything you'll actually want to change lives in TWO places:
+
+  1. COLORS / FONTS — inside <style>, at the top, in the ":root{ ... }" block.
+     Each line like "--ink-blue: #0068A8;" is one color. Change the hex code,
+     save, refresh the file in your browser. Nothing else will break.
+
+  2. PROJECT CONTENT — inside <script>, search for "var PROJECTS = [".
+     Each project is one { ... } block. Copy an existing block, paste it
+     right before or after another one (keep the commas between blocks),
+     and edit the text inside the quotes. Fields you'll edit most:
+       title      -> project name shown everywhere
+       tagline    -> one-sentence summary under the title
+       keySpec    -> short spec shown in the homepage table
+       specs      -> the 3 boxed numbers/labels on the detail sheet
+       process    -> the 4 phase sections (see below)
+       result     -> final outcome paragraph
+       placeholder -> set to false once the content is real (removes the
+                       "PRELIMINARY" watermark and the DRAFT rev tag)
+
+     Each project's "process" field is a list of 4 phases:
+       Research & Problem, Ideation & Concepts, Prototyping & Iteration,
+       Testing & Validation
+     Each phase has a "body" list — one string per paragraph. Add or
+     remove strings freely; the layout reflows automatically.
+
+  To ADD a whole new project: copy one entire { ... } block inside
+  PROJECTS, give it a unique "id" (no spaces), and it will automatically
+  appear as a new row in the homepage table — no other code needs to change.
+
+  To remove a project: delete its whole { ... } block (and the comma
+  before or after it, so you don't leave two commas in a row).
+  ============================================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Archivo:wght@600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --mat-green: #4A5C43;
+    --mat-grid: rgba(232,225,200,0.10);
+    --mat-grid-strong: rgba(232,225,200,0.22);
+    --paper: #FBFAF5;
+    --line: #201C16;
+    --line-soft: rgba(32,28,22,.35);
+    --line-faint: rgba(32,28,22,.16);
+    --ink-blue: #0068A8;
+    --ink-red: #C8442E;
+    --ink-yellow: #B8860B;
+    --font-mono: 'Space Mono', monospace;
+    --font-display: 'Archivo', sans-serif;
+    --font-body: 'Work Sans', sans-serif;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--mat-green);
+    background-image:
+      repeating-linear-gradient(0deg, var(--mat-grid) 0 1px, transparent 1px 36px),
+      repeating-linear-gradient(90deg, var(--mat-grid) 0 1px, transparent 1px 36px),
+      repeating-linear-gradient(0deg, var(--mat-grid-strong) 0 1px, transparent 1px 180px),
+      repeating-linear-gradient(90deg, var(--mat-grid-strong) 0 1px, transparent 1px 180px);
+    font-family: var(--font-body);
+    color: var(--line);
+    min-height: 100vh;
+  }
+  a{ color:inherit; }
+  button{ font-family:inherit; cursor:pointer; background:none; border:none; }
+  :focus-visible{ outline: 2.5px solid var(--ink-blue); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } }
+
+  /* ---------------- top identity bar ---------------- */
+  .idbar{
+    max-width: 1180px; margin: 0 auto; padding: 1.6rem 1.25rem .5rem;
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap: .75rem;
+    color: var(--paper);
+  }
+  .idbar-name{ font-family: var(--font-display); font-weight:800; font-size: 1.5rem; letter-spacing:-.01em; }
+  .idbar-meta{ font-family: var(--font-mono); font-size:.7rem; letter-spacing:.06em; opacity:.75; text-align:right; line-height:1.5; }
+
+  /* ---------------- filter tabs ---------------- */
+  .tabs{ max-width: 1180px; margin: 0 auto; padding: .5rem 1.25rem 1.25rem; display:flex; gap: 1.5rem; flex-wrap:wrap; }
+  .tab{
+    font-family: var(--font-mono); font-size: .72rem; letter-spacing:.06em; text-transform:uppercase;
+    color: var(--paper); opacity:.6; padding-bottom: .3rem; border-bottom: 2px solid transparent;
+  }
+  .tab[aria-pressed="true"]{ opacity:1; border-bottom-color: var(--paper); }
+
+  /* ---------------- sheet frame (shared by index + detail) ---------------- */
+  .sheet-page{ max-width: 1180px; margin: 0 auto; padding: 0 1.25rem 3.5rem; }
+  .sheet-frame{ background: var(--paper); border: 1.5px solid var(--line); position: relative; padding: 1.5rem 1.5rem 0; }
+  .sheet-frame::before{ content:""; position:absolute; inset: 8px; border: 1px solid var(--line-faint); pointer-events:none; }
+  .sheet-topline{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem;
+    font-family: var(--font-mono); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase;
+    padding-bottom: .9rem; border-bottom: 1px solid var(--line-faint); margin-bottom: 1.25rem; opacity:.75;
+  }
+
+  /* ---------------- title block ---------------- */
+  .titleblock{ border-top: 1.5px solid var(--line); display:grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; font-family: var(--font-mono); font-size:.68rem; }
+  .tb-cell{ border-right: 1px solid var(--line-faint); border-top: 1px solid var(--line-faint); padding: .5rem .65rem; }
+  .tb-cell:last-child{ border-right: none; }
+  .tb-cell .tb-label{ display:block; opacity:.55; letter-spacing:.06em; text-transform:uppercase; font-size:.62rem; margin-bottom:.2rem; }
+  .tb-cell .tb-value{ font-weight:700; }
+  .tb-title{ grid-column: 1 / 3; }
+  @media (max-width: 640px){ .titleblock{ grid-template-columns: 1fr 1fr; } .tb-title{ grid-column: 1 / 3; } }
+
+  /* ---------------- index sheet: parts table ---------------- */
+  table.parts{ width:100%; border-collapse: collapse; font-size:.94rem; }
+  table.parts thead th{
+    text-align:left; font-family: var(--font-mono); font-size:.66rem; letter-spacing:.07em; text-transform:uppercase;
+    opacity:.6; font-weight:400; padding: 0 .6rem .6rem; border-bottom: 1.5px solid var(--line);
+  }
+  table.parts tbody td{ padding: .95rem .6rem; border-bottom: 1px solid var(--line-faint); vertical-align: middle; }
+  table.parts tbody tr{ position:relative; transition: background .12s ease; cursor: pointer; }
+  table.parts tbody tr:hover, table.parts tbody tr:focus-visible{ background: rgba(0,104,168,.06); }
+  table.parts tbody tr:focus-visible{ outline: 2.5px solid var(--ink-blue); outline-offset: -2px; }
+  .cell-num{ font-family: var(--font-mono); font-size:.78rem; opacity:.65; white-space:nowrap; }
+  .cell-title{ font-family: var(--font-display); font-weight:700; font-size:1.02rem; }
+  .cell-cat{ display:flex; align-items:center; gap:.5rem; font-family: var(--font-mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.04em; white-space:nowrap; }
+  .swatch{ width:9px; height:9px; display:inline-block; border:1px solid var(--line-soft); flex-shrink:0; }
+  .cell-spec{ font-family: var(--font-mono); font-size:.82rem; opacity:.85; }
+  .cell-status{ font-family: var(--font-mono); font-size:.68rem; letter-spacing:.05em; text-transform:uppercase; opacity:.6; text-align:right; white-space:nowrap; }
+  .cell-arrow{ text-align:right; opacity:.4; font-family: var(--font-mono); }
+
+  /* ---------------- detail sheet ---------------- */
+  .back-btn{
+    font-family: var(--font-mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase;
+    display:inline-flex; align-items:center; gap:.4rem; opacity:.7; margin-bottom: 1.4rem;
+  }
+  .back-btn:hover{ opacity:1; }
+  .detail-title{ font-family: var(--font-display); font-weight:800; font-size: clamp(1.5rem,4vw,2.15rem); margin:0 0 .3rem; }
+  .detail-tagline{ max-width: 62ch; opacity:.85; margin: 0 0 1.75rem; font-size:1rem; line-height:1.55; }
+
+  .watermark{
+    position:absolute; top: 46%; left:50%; transform: translate(-50%,-50%) rotate(-18deg);
+    font-family: var(--font-mono); font-weight:700; font-size: clamp(1.4rem, 5vw, 2.6rem);
+    color: var(--ink-red); opacity:.09; letter-spacing:.1em; white-space:nowrap; pointer-events:none;
+  }
+
+  .drawing-box{ border: 1px solid var(--line-faint); background: #fff; max-width: 640px; margin: 0 0 1.75rem; }
+  .drawing-box svg{ width:100%; height:auto; display:block; }
+  .dim-strip{ display:flex; border-top: 1px solid var(--line-faint); }
+  .dim{ flex:1; text-align:center; padding: .55rem .4rem; border-right: 1px solid var(--line-faint); font-family: var(--font-mono); }
+  .dim:last-child{ border-right:none; }
+  .dim-value{ font-weight:700; font-size:1rem; }
+  .dim-label{ font-size:.62rem; text-transform:uppercase; letter-spacing:.05em; opacity:.55; margin-top:.15rem; }
+
+  /* process phases */
+  .phase{ max-width: 760px; margin: 0 0 1.75rem; }
+  .phase-head{
+    display:flex; align-items:baseline; gap:.6rem; font-family: var(--font-mono);
+    text-transform:uppercase; letter-spacing:.06em; border-bottom: 1px solid var(--line-faint);
+    padding-bottom: .45rem; margin-bottom: .8rem;
+  }
+  .phase-num{ font-size:.7rem; opacity:.5; }
+  .phase-title{ font-size:.78rem; font-weight:700; opacity:.85; }
+  .annotated p{ position:relative; padding-left: 1.3rem; margin: 0 0 1.05rem; line-height:1.62; font-size:.96rem; }
+  .annotated p::before{ content:""; position:absolute; left:0; top:.55em; width:.85rem; height:1px; background:var(--line); opacity:.4; }
+  .annotated p.guide{ opacity:.55; font-style: italic; }
+  .annotated p.guide::before{ opacity:.25; }
+
+  .bom-inline{ list-style:none; margin: .9rem 0 0; padding:0; display:flex; flex-wrap:wrap; gap:.5rem; }
+  .bom-inline li{
+    font-family: var(--font-mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.04em;
+    border: 1px solid var(--line-soft); padding: .3rem .55rem; border-radius: 2px;
+  }
+  .bom-label{ font-family: var(--font-mono); font-size:.68rem; text-transform:uppercase; letter-spacing:.05em; opacity:.55; display:block; margin: 1rem 0 0; }
+
+  .result-note{ max-width: 760px; border-left: 3px solid; padding: .1rem 0 .1rem 1rem; margin: 0 0 2.5rem; }
+  .result-note p{ margin:0; font-size:.95rem; line-height:1.6; }
+  .result-note .tb-label{ font-family: var(--font-mono); font-size:.62rem; letter-spacing:.06em; text-transform:uppercase; opacity:.55; display:block; margin-bottom:.3rem; }
+
+  footer{ text-align:center; padding: 1.75rem 1.25rem 2.5rem; font-family: var(--font-mono); font-size:.68rem; color: var(--paper); opacity:.55; letter-spacing:.03em; }
+
+  .view.hidden{ display:none; }
+</style>
+</head>
+<body>
+
+<div class="idbar">
+  <div class="idbar-name">BAILEY BUTTERWORTH</div>
+  <div class="idbar-meta">DRAWING SET · MECHANICAL &amp; INDUSTRIAL DESIGN<br>JERSEY CITY, NJ · REV 2026</div>
+</div>
+
+<nav class="tabs" id="tabs" aria-label="Filter by category"></nav>
+
+<main class="sheet-page">
+  <div class="sheet-frame view" id="indexView">
+    <div class="sheet-topline">
+      <span>SHEET 000 OF 006 — INDEX</span>
+      <span>SCALE: NTS</span>
+    </div>
+    <table class="parts" id="partsTable">
+      <thead>
+        <tr>
+          <th>No.</th>
+          <th>Project</th>
+          <th>Category</th>
+          <th>Key spec</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="partsTbody"></tbody>
+    </table>
+    <div class="titleblock">
+      <div class="tb-cell tb-title"><span class="tb-label">Title</span><span class="tb-value">Field Drawing Set — Index</span></div>
+      <div class="tb-cell"><span class="tb-label">Drawn</span><span class="tb-value">B. Butterworth</span></div>
+      <div class="tb-cell"><span class="tb-label">Rev</span><span class="tb-value">A</span></div>
+      <div class="tb-cell"><span class="tb-label">Sheet</span><span class="tb-value">000 / 006</span></div>
+    </div>
+  </div>
+
+  <div class="sheet-frame view hidden" id="detailView" tabindex="-1"></div>
+</main>
+
+<footer>DRAWING SET PREPARED BY B. BUTTERWORTH · FOR REVIEW ONLY · DIMENSIONS IN NATIVE UNITS</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var ICONS = {
+    blade: '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" fill="#fff"/><g fill="none" stroke="var(--line)" stroke-width="2"><path d="M60 170 L200 60 L340 170"/><path d="M110 170 L200 95 L290 170"/><line x1="200" y1="30" x2="200" y2="60" stroke-dasharray="4 4"/><circle cx="200" cy="95" r="4" fill="var(--line)"/></g></svg>',
+    lever: '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" fill="#fff"/><g fill="none" stroke="var(--line)" stroke-width="2"><line x1="70" y1="170" x2="320" y2="70"/><circle cx="170" cy="135" r="14"/><line x1="170" y1="135" x2="280" y2="40"/><line x1="40" y1="170" x2="360" y2="170" stroke-dasharray="3 5"/></g></svg>',
+    dial: '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" fill="#fff"/><circle cx="200" cy="110" r="70" fill="none" stroke="var(--line)" stroke-width="2"/><line x1="200" y1="110" x2="250" y2="65" stroke="var(--line)" stroke-width="2"/><circle cx="200" cy="110" r="4" fill="var(--line)"/><line x1="200" y1="20" x2="200" y2="40" stroke="var(--line)" stroke-dasharray="3 4"/></svg>',
+    chair: '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" fill="#fff"/><g fill="none" stroke="var(--line)" stroke-width="2"><path d="M140 40 L140 120 L280 120 L280 40"/><path d="M140 120 L120 190 M280 120 L300 190 M155 120 L145 190 M265 120 L275 190"/></g></svg>',
+    pending: '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" fill="#fff"/><g fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 5"><rect x="90" y="55" width="220" height="110"/></g><text x="200" y="118" font-family="monospace" font-size="16" fill="var(--line)" text-anchor="middle" opacity="0.55">PENDING</text></svg>'
+  };
+
+  var CAT_LABEL = { blue:"Mechanical", red:"Ergonomics / Personal", yellow:"Index / Pending" };
+  var CAT_COLOR = { blue:"var(--ink-blue)", red:"var(--ink-red)", yellow:"var(--ink-yellow)" };
+  var PHASE_TITLES = ["Research & Problem","Ideation & Concepts","Prototyping & Iteration","Testing & Validation"];
+
+  var PROJECTS = [
+    {
+      id:"textile-shredder", num:"TX-1017", title:"Textile Shredder Blade Redesign",
+      cat:"blue", icon:"blade", status:"COMPLETE", rev:"A",
+      tagline:"Small-scale mechanical recycling feasibility for a textile circular economy — Smith College honors thesis.",
+      keySpec: "±10 kg/h output",
+      specs:[{v:"±10 kg/h",l:"Output"},{v:"12.5×",l:"Strength gain"},{v:"20,000+",l:"Stakeholders"}],
+      process:[
+        { body:[
+          "The starting question: could a small, regionally-operated shredder realistically process textile waste as part of a circular economy, or does that only work at industrial scale? This thesis tested it at the hardware level."
+        ]},
+        { body:[
+          { guide:true, text:"Add: which blade geometries or shredding mechanisms you considered before landing on this profile, and why the alternatives were ruled out." }
+        ]},
+        { body:[
+          "Blade geometry was fabricated and iterated to handle fibrous textile loads rather than rigid plastics — a different failure mode than the shredder's original use case. Early profiles deformed under fiber tension, driving several rounds of material and geometry changes."
+        ], materials:["Steel fabrication","Machining","CAD modeling","Material selection"]},
+        { body:[
+          "Each iteration was hands-on tested for strength and throughput; the final geometry increased effective strength by a factor of 12.5 over the starting profile and held a validated ±10 kg/h processing rate. In parallel, built a Connecticut River Valley stakeholder network across academia, industry, and local government to test whether real regional demand existed for a node like this outside the lab."
+        ]}
+      ],
+      resultLabel:"Outcome & Reflection",
+      result:"Redesigned blade hit a validated ±10 kg/h processing rate; stakeholder work confirmed enough regional demand to make a small-scale node a credible next step, not just a lab result.",
+      placeholder:false
+    },
+    {
+      id:"valvetrain-assist", num:"VT-0224", title:"Mechanical Assist Device",
+      cat:"red", icon:"lever", status:"COMPLETE", rev:"A",
+      tagline:"Functional prototypes designed to cut musculoskeletal injury risk on a valvetrain assembly line — Cummins Engine Components.",
+      keySpec:"25% injury-risk target",
+      specs:[{v:"$200K",l:"Annual savings"},{v:"25%",l:"Risk reduction target"},{v:"1",l:"Design clinic led"}],
+      process:[
+        { body:[
+          "Risk data came from VelocityEHS, an AI-backed motion-capture assessment tool, which flagged specific repetitive-motion tasks as the highest-risk points on the line. The problem was scoped directly from that data rather than general ergonomic guidelines."
+        ]},
+        { body:[
+          { guide:true, text:"Add: the assist-mechanism concepts considered before the final design, and why alternatives were ruled out." }
+        ]},
+        { body:[
+          "Designed and built functional prototypes of mechanical assist devices targeted at the exact flagged motions. As project manager, coordinated a design clinic team of students, faculty coaches, and company liaisons to keep an academic team's pace aligned with production-line constraints."
+        ], materials:["Mechanism design","Rapid prototyping","Project management","Cross-team coordination"]},
+        { body:[
+          "Each prototype was tested and revised against the same motion-capture criteria that identified the original risk — so improvement was measured against the metric that defined the problem, not assumed."
+        ]}
+      ],
+      resultLabel:"Outcome & Reflection",
+      result:"Assist devices were adopted toward the company's 25% musculoskeletal-injury-risk reduction goal, with an estimated $200,000 in annual savings.",
+      placeholder:false
+    },
+    {
+      id:"sample-panel-3", num:"???-????", title:"Reserved Slot — Third Project",
+      cat:"yellow", icon:"pending", status:"PRELIMINARY", rev:"DRAFT",
+      tagline:"Reserved for a third project — e.g. the inventory-accuracy model work, reframed to avoid proprietary detail, or an alternative you choose.",
+      keySpec:"—",
+      specs:[{v:"—",l:"Metric one"},{v:"—",l:"Metric two"},{v:"—",l:"Metric three"}],
+      process:[
+        { body:[ { guide:true, text:"Add: the problem you were solving and why it mattered — who was affected and what wasn't working." } ]},
+        { body:[ { guide:true, text:"Add: approaches or models you considered before the one you built, and how you chose between them." } ]},
+        { body:[ { guide:true, text:"Add: how you built and revised the working version, and what changed between drafts." } ], materials:["Add tool","Add method","Add skill"]},
+        { body:[ { guide:true, text:"Add: how you measured whether it worked, and what the data or feedback showed." } ]}
+      ],
+      resultLabel:"Outcome & Reflection (pending)",
+      result:"Placeholder — measurable outcome and what you'd do differently.",
+      placeholder:true
+    },
+    {
+      id:"consumer-id-product", num:"ID-XXXX", title:"Consumer Product — Working Title",
+      cat:"blue", icon:"dial", status:"PRELIMINARY", rev:"DRAFT",
+      tagline:"Reserved for a pure industrial-design piece — an object where the design reasoning, not the mechanism, is the star.",
+      keySpec:"—",
+      specs:[{v:"—",l:"Key spec"},{v:"—",l:"Key spec"},{v:"—",l:"Key spec"}],
+      process:[
+        { body:[ { guide:true, text:"Add: the real, unresolved design tension this object addresses (e.g. two user needs that conflict), and who experiences it." } ]},
+        { body:[ { guide:true, text:"Add: sketch iterations and concept directions explored, and the reasoning that narrowed them down." } ]},
+        { body:[ { guide:true, text:"Add: CMF (color/material/finish) decisions and how the physical prototype evolved." } ], materials:["Sketching","CMF selection","Prototyping"]},
+        { body:[ { guide:true, text:"Add: how you user-tested the object and what you learned." } ]}
+      ],
+      resultLabel:"Outcome & Reflection (pending)",
+      result:"Placeholder — what changed for the user, and how it was validated.",
+      placeholder:true
+    },
+    {
+      id:"furniture", num:"FN-0000", title:"Furniture Piece — Working Title",
+      cat:"red", icon:"chair", status:"PRELIMINARY", rev:"DRAFT",
+      tagline:"Reserved for furniture design work — a built-for-fun project that shows hand-fabrication range.",
+      keySpec:"—",
+      specs:[{v:"—",l:"Material"},{v:"—",l:"Build time"},{v:"—",l:"Joinery"}],
+      process:[
+        { body:[ { guide:true, text:"Add: what prompted the build and what constraint (space, material, a skill you wanted to learn) shaped it." } ]},
+        { body:[ { guide:true, text:"Add: forms or joinery approaches you considered before settling on this one." } ]},
+        { body:[ { guide:true, text:"Add: tools, joinery, and any mistakes or redesigns mid-build." } ], materials:["Woodworking","Joinery","Hand tools","Finishing"]},
+        { body:[ { guide:true, text:"Add: how you checked fit, strength, or finish before calling it done." } ]}
+      ],
+      resultLabel:"Outcome & Reflection (pending)",
+      result:"Placeholder — how it turned out and what you'd change on a second build.",
+      placeholder:true
+    }
+  ];
+
+  var ABOUT = {
+    id:"about", num:"BAB-0001", title:"About / Operator's Manual",
+    cat:"yellow", icon:"pending", status:"PRELIMINARY", rev:"DRAFT",
+    tagline:"M.S. candidate, Mechanical & Aerospace Engineering (NYU Tandon) · B.S. Engineering, Community Engagement & Social Change (Smith College) · EIT-certified.",
+    keySpec:"EIT certified",
+    specs:[{v:"EIT",l:"Certified"},{v:"2",l:"Degrees"},{v:"5",l:"Years industry"}],
+    process:[
+      { body:[ { guide:true, text:"Add: your design philosophy in your own words." } ]},
+      { body:[ { guide:true, text:"Add: how you like to start a project — research-first, prototype-first, something else." } ]},
+      { body:[ { guide:true, text:"Add: how the McMaster-Carr operations/inventory background shapes how you approach manufacturing and systems." } ], materials:["Fusion 360","Rhino","AutoCAD","Python","Machining","Injection molding","Laser cutting","Mandarin (intermediate)"]},
+      { body:[ { guide:true, text:"Add: what you look for in a design problem and how you like to work with a team." } ]}
+    ],
+    resultLabel:"Off the clock",
+    result:"Rugby (scrum), backpacking, furniture design, Sichuanese cooking, DJing, bullet chess.",
+    placeholder:true
+  };
+
+  var ALL = PROJECTS.concat([ABOUT]);
+
+  function el(tag, cls, html){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(html !== undefined) e.innerHTML = html;
+    return e;
+  }
+
+  function buildTabs(){
+    var wrap = document.getElementById("tabs");
+    var cats = [
+      {key:"all", label:"All sheets"},
+      {key:"blue", label:"Mechanical"},
+      {key:"red", label:"Ergonomics / Personal"},
+      {key:"yellow", label:"Index / Pending"}
+    ];
+    cats.forEach(function(c, i){
+      var b = el("button","tab", c.label);
+      b.setAttribute("aria-pressed", i===0 ? "true":"false");
+      b.addEventListener("click", function(){
+        Array.prototype.forEach.call(wrap.querySelectorAll(".tab"), function(t){ t.setAttribute("aria-pressed","false"); });
+        b.setAttribute("aria-pressed","true");
+        filterTable(c.key);
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  function filterTable(key){
+    Array.prototype.forEach.call(document.querySelectorAll("#partsTbody tr"), function(row){
+      row.style.display = (key === "all" || row.dataset.cat === key) ? "" : "none";
+    });
+  }
+
+  function buildTable(){
+    var tbody = document.getElementById("partsTbody");
+    ALL.forEach(function(p, i){
+      var tr = el("tr");
+      tr.dataset.cat = p.cat;
+      tr.dataset.id = p.id;
+      tr.tabIndex = 0;
+      tr.setAttribute("role","button");
+      tr.setAttribute("aria-label","Open sheet: " + p.title);
+      var sheetNo = String(i+1).padStart(3,"0");
+
+      tr.innerHTML =
+        '<td class="cell-num">'+sheetNo+'</td>' +
+        '<td><span class="cell-title">'+p.title+'</span></td>' +
+        '<td><span class="cell-cat"><span class="swatch" style="background:'+CAT_COLOR[p.cat]+'"></span>'+CAT_LABEL[p.cat]+'</span></td>' +
+        '<td class="cell-spec">'+p.keySpec+'</td>' +
+        '<td class="cell-status">'+p.status+'</td>' +
+        '<td class="cell-arrow">&#8594;</td>';
+
+      tbody.appendChild(tr);
+    });
+
+    tbody.addEventListener("click", function(e){
+      var row = e.target.closest("tr[data-id]");
+      if(row) openDetail(row.dataset.id);
+    });
+    tbody.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){
+        var row = e.target.closest("tr[data-id]");
+        if(row){ e.preventDefault(); openDetail(row.dataset.id); }
+      }
+    });
+  }
+
+  function renderBody(body){
+    return body.map(function(item){
+      if(typeof item === "string") return "<p>"+item+"</p>";
+      if(item.guide) return '<p class="guide">'+item.text+'</p>';
+      return "";
+    }).join("");
+  }
+
+  function openDetail(id){
+    var p = ALL.filter(function(x){ return x.id === id; })[0];
+    if(!p) return;
+    var idx = ALL.indexOf(p);
+    var sheetNo = String(idx+1).padStart(3,"0");
+
+    var specsHtml = p.specs.map(function(s){
+      return '<div class="dim"><div class="dim-value">'+s.v+'</div><div class="dim-label">'+s.l+'</div></div>';
+    }).join("");
+
+    var phasesHtml = p.process.map(function(ph, i){
+      var materialsHtml = "";
+      if(ph.materials && ph.materials.length){
+        materialsHtml =
+          '<span class="bom-label">Materials &amp; tools</span>' +
+          '<ul class="bom-inline">' + ph.materials.map(function(m){ return "<li>"+m+"</li>"; }).join("") + '</ul>';
+      }
+      return (
+        '<div class="phase">' +
+          '<div class="phase-head"><span class="phase-num">0'+(i+1)+' /</span><span class="phase-title">'+PHASE_TITLES[i]+'</span></div>' +
+          '<div class="annotated">' + renderBody(ph.body) + '</div>' +
+          materialsHtml +
+        '</div>'
+      );
+    }).join("");
+
+    var watermark = p.placeholder ? '<div class="watermark">PRELIMINARY — NOT FOR RELEASE</div>' : "";
+
+    var view = document.getElementById("detailView");
+    view.innerHTML =
+      watermark +
+      '<div class="sheet-topline">' +
+        '<span>SHEET '+sheetNo+' OF 006 — '+CAT_LABEL[p.cat].toUpperCase()+'</span>' +
+        '<span>SCALE: NTS</span>' +
+      '</div>' +
+      '<button class="back-btn" id="backBtn">&#8592; Back to index</button>' +
+      '<h1 class="detail-title">'+p.title+'</h1>' +
+      '<p class="detail-tagline">'+p.tagline+'</p>' +
+      '<div class="drawing-box">' +
+        (ICONS[p.icon] || ICONS.pending) +
+        '<div class="dim-strip">'+specsHtml+'</div>' +
+      '</div>' +
+      phasesHtml +
+      '<div class="result-note" style="border-color:'+CAT_COLOR[p.cat]+'">' +
+        '<span class="tb-label">'+p.resultLabel+'</span>' +
+        '<p>'+p.result+'</p>' +
+      '</div>' +
+      '<div class="titleblock">' +
+        '<div class="tb-cell tb-title"><span class="tb-label">Part No.</span><span class="tb-value">'+p.num+'</span></div>' +
+        '<div class="tb-cell"><span class="tb-label">Drawn</span><span class="tb-value">B. Butterworth</span></div>' +
+        '<div class="tb-cell"><span class="tb-label">Rev</span><span class="tb-value">'+p.rev+'</span></div>' +
+        '<div class="tb-cell"><span class="tb-label">Sheet</span><span class="tb-value">'+sheetNo+' / 006</span></div>' +
+      '</div>';
+
+    document.getElementById("indexView").classList.add("hidden");
+    document.getElementById("tabs").style.display = "none";
+    view.classList.remove("hidden");
+    view.focus();
+    window.scrollTo(0,0);
+    window.location.hash = "sheet/" + id;
+
+    document.getElementById("backBtn").addEventListener("click", closeDetail);
+  }
+
+  function closeDetail(){
+    document.getElementById("detailView").classList.add("hidden");
+    document.getElementById("indexView").classList.remove("hidden");
+    document.getElementById("tabs").style.display = "";
+    window.location.hash = "";
+    window.scrollTo(0,0);
+  }
+
+  window.addEventListener("hashchange", function(){
+    var h = window.location.hash.replace("#/","").replace("#","");
+    if(h.indexOf("sheet/") === 0){ openDetail(h.replace("sheet/","")); }
+    else { closeDetail(); }
+  });
+
+  buildTabs();
+  buildTable();
+
+  var initHash = window.location.hash.replace("#/","").replace("#","");
+  if(initHash.indexOf("sheet/") === 0){ openDetail(initHash.replace("sheet/","")); }
+})();
+</script>
+</body>
+</html>
